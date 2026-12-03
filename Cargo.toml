@@ -2,7 +2,7 @@
 name = "SigmaOS-accelerate"
 version = "0.1.0"
 edition = "2021"
-license = "Apache-2.0"
+license = "GPL-3.0-or-later"
 description = "SigmaOS component - part of multi-repository architecture"
 
 [lib]
