@@ -48,17 +48,17 @@ impl MemoryInfo {
                 .as_secs(),
         }
     }
-    
+
     /// Set bandwidth
     pub fn set_bandwidth(&mut self, bandwidth_gbps: f64) {
         self.bandwidth_gbps = bandwidth_gbps;
     }
-    
+
     /// Set latency
     pub fn set_latency(&mut self, latency_ns: u64) {
         self.latency_ns = latency_ns;
     }
-    
+
     /// Allocate memory
     pub fn allocate(&mut self, mb: u64) -> bool {
         if self.free_mb >= mb {
@@ -68,7 +68,7 @@ impl MemoryInfo {
         }
         false
     }
-    
+
     /// Free memory
     pub fn free(&mut self, mb: u64) -> bool {
         if self.allocated_mb >= mb {
@@ -78,7 +78,7 @@ impl MemoryInfo {
         }
         false
     }
-    
+
     /// Get memory usage percentage
     pub fn get_usage_percent(&self) -> f64 {
         if self.total_mb == 0 {
@@ -87,7 +87,7 @@ impl MemoryInfo {
             (self.allocated_mb as f64 / self.total_mb as f64) * 100.0
         }
     }
-    
+
     /// Get free memory percentage
     pub fn get_free_percent(&self) -> f64 {
         if self.total_mb == 0 {
@@ -96,23 +96,24 @@ impl MemoryInfo {
             (self.free_mb as f64 / self.total_mb as f64) * 100.0
         }
     }
-    
+
     /// Check if has free memory
     pub fn has_free_memory(&self) -> bool {
         self.free_mb > 0
     }
-    
+
     /// Check if memory is full
     pub fn is_full(&self) -> bool {
         self.free_mb == 0
     }
-    
+
     /// Get memory info age in seconds
     pub fn get_age_seconds(&self) -> u64 {
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap()
-            .as_secs() - self.created_at
+            .as_secs()
+            - self.created_at
     }
 }
 
@@ -157,20 +158,20 @@ impl MemoryStats {
                 .as_secs(),
         }
     }
-    
+
     /// Record allocation
     pub fn record_alloc(&mut self, mb: u64) {
         self.total_allocated_mb += mb;
         self.current_allocated_mb += mb;
         self.alloc_count += 1;
-        
+
         if self.current_allocated_mb > self.peak_allocated_mb {
             self.peak_allocated_mb = self.current_allocated_mb;
         }
-        
+
         self.update_timestamp();
     }
-    
+
     /// Record free
     pub fn record_free(&mut self, mb: u64) {
         self.total_freed_mb += mb;
@@ -178,7 +179,7 @@ impl MemoryStats {
         self.free_count += 1;
         self.update_timestamp();
     }
-    
+
     /// Update timestamp
     fn update_timestamp(&mut self) {
         self.updated_at = std::time::SystemTime::now()
@@ -186,7 +187,7 @@ impl MemoryStats {
             .unwrap()
             .as_secs();
     }
-    
+
     /// Get allocation success rate
     pub fn get_alloc_success_rate(&self) -> f64 {
         let total_ops = self.alloc_count + self.free_count;
@@ -196,7 +197,7 @@ impl MemoryStats {
             (self.alloc_count as f64 / total_ops as f64) * 100.0
         }
     }
-    
+
     /// Get memory efficiency
     pub fn get_memory_efficiency(&self) -> f64 {
         if self.total_allocated_mb == 0 {
@@ -205,30 +206,31 @@ impl MemoryStats {
             (self.current_allocated_mb as f64 / self.total_allocated_mb as f64) * 100.0
         }
     }
-    
+
     /// Reset stats
     pub fn reset(&mut self) {
         *self = Self::new();
     }
-    
+
     /// Get stats age in seconds
     pub fn get_age_seconds(&self) -> u64 {
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap()
-            .as_secs() - self.created_at
+            .as_secs()
+            - self.created_at
     }
-    
+
     /// Check if stats have allocations
     pub fn has_allocations(&self) -> bool {
         self.alloc_count > 0
     }
-    
+
     /// Check if stats have frees
     pub fn has_frees(&self) -> bool {
         self.free_count > 0
     }
-    
+
     /// Check if stats have allocated memory
     pub fn has_allocated_memory(&self) -> bool {
         self.current_allocated_mb > 0

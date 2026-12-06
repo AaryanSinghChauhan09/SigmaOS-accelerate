@@ -98,49 +98,49 @@ impl AccelDevice {
             temperature: 0.0,
         }
     }
-    
+
     /// Set device info
     pub fn set_info(&mut self, info: DeviceInfo) {
         self.info = info;
         self.touch();
     }
-    
+
     /// Set compute capability
     pub fn set_compute_capability(&mut self, cap: super::capability::ComputeCapability) {
         self.compute_capability = Some(cap);
         self.touch();
     }
-    
+
     /// Set clock info
     pub fn set_clock_info(&mut self, clock: super::capability::ClockInfo) {
         self.clock_info = Some(clock);
         self.touch();
     }
-    
+
     /// Set memory info
     pub fn set_memory_info(&mut self, memory: super::memory::MemoryInfo) {
         self.memory_info = Some(memory);
         self.touch();
     }
-    
+
     /// Set state
     pub fn set_state(&mut self, state: DeviceState) {
         self.state = state;
         self.touch();
     }
-    
+
     /// Set utilization
     pub fn set_utilization(&mut self, utilization: f64) {
         self.utilization = utilization.clamp(0.0, 100.0);
         self.touch();
     }
-    
+
     /// Set temperature
     pub fn set_temperature(&mut self, temperature: f64) {
         self.temperature = temperature;
         self.touch();
     }
-    
+
     /// Touch device (update last used)
     pub fn touch(&mut self) {
         self.last_used = std::time::SystemTime::now()
@@ -148,58 +148,60 @@ impl AccelDevice {
             .unwrap()
             .as_secs();
     }
-    
+
     /// Check if device is available
     pub fn is_available(&self) -> bool {
         self.state == DeviceState::Available
     }
-    
+
     /// Check if device is busy
     pub fn is_busy(&self) -> bool {
         self.state == DeviceState::Busy
     }
-    
+
     /// Check if device has error
     pub fn has_error(&self) -> bool {
         self.state == DeviceState::Error
     }
-    
+
     /// Check if device is disabled
     pub fn is_disabled(&self) -> bool {
         self.state == DeviceState::Disabled
     }
-    
+
     /// Get device age in seconds
     pub fn get_age_seconds(&self) -> u64 {
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap()
-            .as_secs() - self.created_at
+            .as_secs()
+            - self.created_at
     }
-    
+
     /// Get time since last used in seconds
     pub fn get_time_since_last_used(&self) -> u64 {
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap()
-            .as_secs() - self.last_used
+            .as_secs()
+            - self.last_used
     }
-    
+
     /// Check if device has compute capability
     pub fn has_compute_capability(&self) -> bool {
         self.compute_capability.is_some()
     }
-    
+
     /// Check if device has memory info
     pub fn has_memory_info(&self) -> bool {
         self.memory_info.is_some()
     }
-    
+
     /// Check if device has features
     pub fn has_features(&self) -> bool {
         !self.features.features.is_empty()
     }
-    
+
     /// Get device type name
     pub fn get_type_name(&self) -> &str {
         match self.device_type {

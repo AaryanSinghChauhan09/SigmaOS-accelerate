@@ -16,12 +16,12 @@ impl ComputeCapability {
     pub fn new(major: u32, minor: u32) -> Self {
         Self { major, minor }
     }
-    
+
     /// Get version string
     pub fn version_string(&self) -> String {
         format!("{}.{}", self.major, self.minor)
     }
-    
+
     /// Check if capability is at least the given version
     pub fn is_at_least(&self, major: u32, minor: u32) -> bool {
         self.major > major || (self.major == major && self.minor >= minor)
@@ -42,37 +42,37 @@ impl FeatureSet {
             features: HashSet::new(),
         }
     }
-    
+
     /// Add feature
     pub fn add(&mut self, feature: &str) {
         self.features.insert(feature.to_string());
     }
-    
+
     /// Remove feature
     pub fn remove(&mut self, feature: &str) -> bool {
         self.features.remove(feature)
     }
-    
+
     /// Check if feature exists
     pub fn has(&self, feature: &str) -> bool {
         self.features.contains(feature)
     }
-    
+
     /// Get feature count
     pub fn get_count(&self) -> usize {
         self.features.len()
     }
-    
+
     /// Check if empty
     pub fn is_empty(&self) -> bool {
         self.features.is_empty()
     }
-    
+
     /// Clear all features
     pub fn clear(&mut self) {
         self.features.clear();
     }
-    
+
     /// Get all features
     pub fn get_all(&self) -> &HashSet<String> {
         &self.features
@@ -114,17 +114,17 @@ impl ClockInfo {
                 .as_secs(),
         }
     }
-    
+
     /// Set memory clock
     pub fn set_memory_clock(&mut self, memory_mhz: u32) {
         self.memory_mhz = memory_mhz;
     }
-    
+
     /// Update current clock
     pub fn update_current(&mut self, current_mhz: u32) {
         self.current_mhz = current_mhz;
     }
-    
+
     /// Get clock ratio (current/base)
     pub fn get_clock_ratio(&self) -> f64 {
         if self.base_mhz == 0 {
@@ -133,17 +133,18 @@ impl ClockInfo {
             self.current_mhz as f64 / self.base_mhz as f64
         }
     }
-    
+
     /// Check if boosting
     pub fn is_boosting(&self) -> bool {
         self.current_mhz > self.base_mhz
     }
-    
+
     /// Get clock info age in seconds
     pub fn get_age_seconds(&self) -> u64 {
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap()
-            .as_secs() - self.created_at
+            .as_secs()
+            - self.created_at
     }
 }

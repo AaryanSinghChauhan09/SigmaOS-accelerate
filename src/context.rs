@@ -103,30 +103,32 @@ impl AccelContext {
             destroyed_at: None,
         }
     }
-    
+
     /// Set device ID
     pub fn set_device_id(&mut self, device_id: String) {
         self.device_id = device_id;
     }
-    
+
     /// Set config
     pub fn set_config(&mut self, config: ContextConfig) {
         self.config = config;
     }
-    
+
     /// Activate context
     pub fn activate(&mut self) -> bool {
         if self.state == ContextState::Created || self.state == ContextState::Paused {
             self.state = ContextState::Active;
-            self.activated_at = Some(std::time::SystemTime::now()
-                .duration_since(std::time::UNIX_EPOCH)
-                .unwrap()
-                .as_secs());
+            self.activated_at = Some(
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs(),
+            );
             return true;
         }
         false
     }
-    
+
     /// Pause context
     pub fn pause(&mut self) -> bool {
         if self.state == ContextState::Active {
@@ -135,20 +137,22 @@ impl AccelContext {
         }
         false
     }
-    
+
     /// Destroy context
     pub fn destroy(&mut self) -> bool {
         if self.state != ContextState::Destroyed {
             self.state = ContextState::Destroyed;
-            self.destroyed_at = Some(std::time::SystemTime::now()
-                .duration_since(std::time::UNIX_EPOCH)
-                .unwrap()
-                .as_secs());
+            self.destroyed_at = Some(
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs(),
+            );
             return true;
         }
         false
     }
-    
+
     /// Allocate memory
     pub fn allocate_memory(&mut self, mb: u64) -> bool {
         if self.memory_allocated_mb + mb <= self.config.max_memory_mb {
@@ -157,7 +161,7 @@ impl AccelContext {
         }
         false
     }
-    
+
     /// Free memory
     pub fn free_memory(&mut self, mb: u64) -> bool {
         if self.memory_allocated_mb >= mb {
@@ -166,52 +170,54 @@ impl AccelContext {
         }
         false
     }
-    
+
     /// Add stream
     pub fn add_stream(&mut self) {
         self.stream_count += 1;
     }
-    
+
     /// Remove stream
     pub fn remove_stream(&mut self) {
         if self.stream_count > 0 {
             self.stream_count -= 1;
         }
     }
-    
+
     /// Check if context is active
     pub fn is_active(&self) -> bool {
         self.state == ContextState::Active
     }
-    
+
     /// Check if context is destroyed
     pub fn is_destroyed(&self) -> bool {
         self.state == ContextState::Destroyed
     }
-    
+
     /// Get context age in seconds
     pub fn get_age_seconds(&self) -> u64 {
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap()
-            .as_secs() - self.created_at
+            .as_secs()
+            - self.created_at
     }
-    
+
     /// Get context lifetime in seconds
     pub fn get_lifetime(&self) -> Option<u64> {
-        self.destroyed_at.map(|destroyed| destroyed.saturating_sub(self.created_at))
+        self.destroyed_at
+            .map(|destroyed| destroyed.saturating_sub(self.created_at))
     }
-    
+
     /// Check if context has memory allocated
     pub fn has_memory_allocated(&self) -> bool {
         self.memory_allocated_mb > 0
     }
-    
+
     /// Check if context has streams
     pub fn has_streams(&self) -> bool {
         self.stream_count > 0
     }
-    
+
     /// Get memory usage percentage
     pub fn get_memory_usage_percent(&self) -> f64 {
         if self.config.max_memory_mb == 0 {
