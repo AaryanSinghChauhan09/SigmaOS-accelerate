@@ -1,7 +1,7 @@
 //! Memory information for acceleration devices.
 
 /// Memory type
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum MemoryType {
     /// VRAM memory
     VRAM,
@@ -14,7 +14,7 @@ pub enum MemoryType {
 }
 
 /// Memory info
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct MemoryInfo {
     /// Total memory in MB
     pub total_mb: u64,
@@ -118,7 +118,7 @@ impl MemoryInfo {
 }
 
 /// Memory stats
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct MemoryStats {
     /// Total allocated in MB
     pub total_allocated_mb: u64,

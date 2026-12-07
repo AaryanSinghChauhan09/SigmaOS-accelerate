@@ -3,7 +3,7 @@
 use std::collections::HashSet;
 
 /// Compute capability
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct ComputeCapability {
     /// Major version
     pub major: u32,
@@ -29,7 +29,7 @@ impl ComputeCapability {
 }
 
 /// Feature set
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct FeatureSet {
     /// Feature names
     pub features: HashSet<String>,
@@ -86,7 +86,7 @@ impl Default for FeatureSet {
 }
 
 /// Clock info
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct ClockInfo {
     /// Base clock in MHz
     pub base_mhz: u32,

@@ -1,7 +1,7 @@
 //! Acceleration context definitions.
 
 /// Context state
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum ContextState {
     /// Created context
     Created,
@@ -14,7 +14,7 @@ pub enum ContextState {
 }
 
 /// Context config
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct ContextConfig {
     /// Max memory in MB
     pub max_memory_mb: u64,
@@ -29,7 +29,7 @@ pub struct ContextConfig {
 }
 
 /// Compute mode
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum ComputeMode {
     /// Default mode
     Default,
@@ -40,7 +40,7 @@ pub enum ComputeMode {
 }
 
 /// Stream priority
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum StreamPriority {
     /// Low priority
     Low,
@@ -63,7 +63,7 @@ impl Default for ContextConfig {
 }
 
 /// Acceleration context
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct AccelContext {
     /// Context ID
     pub id: String,

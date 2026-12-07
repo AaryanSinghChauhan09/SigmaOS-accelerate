@@ -1,7 +1,7 @@
 //! Acceleration device definitions.
 
 /// Device type
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum DeviceType {
     /// GPU device
     GPU,
@@ -16,7 +16,7 @@ pub enum DeviceType {
 }
 
 /// Device state
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum DeviceState {
     /// Available device
     Available,
@@ -29,7 +29,7 @@ pub enum DeviceState {
 }
 
 /// Device info
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
 pub struct DeviceInfo {
     /// Device name
     pub name: String,
@@ -46,7 +46,7 @@ pub struct DeviceInfo {
 }
 
 /// Acceleration device
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct AccelDevice {
     /// Device ID
     pub id: String,

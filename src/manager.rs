@@ -7,7 +7,7 @@ use crate::memory::{MemoryInfo, MemoryStats};
 use std::collections::HashMap;
 
 /// Manager options
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct ManagerOptions {
     /// Max devices
     pub max_devices: usize,
@@ -37,7 +37,7 @@ impl Default for ManagerOptions {
 }
 
 /// Manager statistics
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct ManagerStatistics {
     /// Total devices
     pub total_devices: usize,
@@ -60,7 +60,7 @@ pub struct ManagerStatistics {
 }
 
 /// Acceleration manager
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct AccelManager {
     /// Devices
     devices: HashMap<String, AccelDevice>,
@@ -594,10 +594,27 @@ impl AccelManager {
 
         self.update_statistics();
     }
+
+    /// Persist manager state as JSON.
+    pub fn save_to(&self, path: &std::path::Path) -> anyhow::Result<()> {
+        let json = serde_json::to_string_pretty(&self.export_data())?;
+        std::fs::write(path, json)?;
+        Ok(())
+    }
+
+    /// Load manager state from JSON written by `save_to`.
+    pub fn load_from(&mut self, path: &std::path::Path) -> anyhow::Result<bool> {
+        if !path.exists() {
+            return Ok(false);
+        }
+        let export: ManagerExport = serde_json::from_str(&std::fs::read_to_string(path)?)?;
+        self.import_data(export);
+        Ok(true)
+    }
 }
 
 /// Manager export data
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct ManagerExport {
     /// Devices
     pub devices: Vec<AccelDevice>,
