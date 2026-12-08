@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-accelerate — hardware acceleration framework component.
 //!
 //! Models GPU/CPU/NPU acceleration detection, device enumeration,
