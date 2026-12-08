@@ -97,7 +97,7 @@ impl AccelContext {
             stream_count: 0,
             created_at: std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
-                .unwrap()
+                .unwrap_or_default()
                 .as_secs(),
             activated_at: None,
             destroyed_at: None,
@@ -121,7 +121,7 @@ impl AccelContext {
             self.activated_at = Some(
                 std::time::SystemTime::now()
                     .duration_since(std::time::UNIX_EPOCH)
-                    .unwrap()
+                    .unwrap_or_default()
                     .as_secs(),
             );
             return true;
@@ -145,7 +145,7 @@ impl AccelContext {
             self.destroyed_at = Some(
                 std::time::SystemTime::now()
                     .duration_since(std::time::UNIX_EPOCH)
-                    .unwrap()
+                    .unwrap_or_default()
                     .as_secs(),
             );
             return true;
@@ -197,7 +197,7 @@ impl AccelContext {
     pub fn get_age_seconds(&self) -> u64 {
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
-            .unwrap()
+            .unwrap_or_default()
             .as_secs()
             - self.created_at
     }
