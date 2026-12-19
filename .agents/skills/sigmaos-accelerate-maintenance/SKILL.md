@@ -1,6 +1,6 @@
 ---
 name: sigmaos-accelerate-maintenance
-description: Maintain SigmaOS-accelerate (system): Hardware acceleration framework with GPU/CPU/NPU detection, compute capability, and memory management
+description: "Maintain SigmaOS-accelerate (system): Hardware acceleration framework with GPU/CPU/NPU detection, compute capability, and memory management"
 ---
 
 # SigmaOS-accelerate Maintenance & Parity Skill
