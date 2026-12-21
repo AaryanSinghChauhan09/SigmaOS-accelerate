@@ -20,7 +20,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
-- **Provides:** hardware-acceleration, gpu-management, compute-capability
+- **Provides:** `hardware-acceleration`, `gpu-management`, `compute-capability`
 - **Depends on:** —
 
 ## What's next
