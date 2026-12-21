@@ -4,7 +4,7 @@ Hardware acceleration framework with GPU/CPU/NPU detection, compute capability, 
 
 ## Component contract
 
-- **Provides:** hardware-acceleration, gpu-management, compute-capability
+- **Provides:** `hardware-acceleration`, `gpu-management`, `compute-capability`
 - **Maturity:** Implemented
 - **Language:** rust
 
