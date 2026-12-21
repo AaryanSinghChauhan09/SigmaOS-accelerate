@@ -19,18 +19,18 @@ Use this skill whenever modifying `SigmaOS-accelerate` code, tests, manifests, o
 | **Category** | Utilities |
 | **Language** | rust |
 | **License** | GPL-3.0-or-later |
-| **Tier** | Not recorded |
+| **Tier** | Tier 2 |
 | **Provides** | "hardware-acceleration", "gpu-management", "compute-capability" |
 | **Depends on** | None declared |
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Implemented — see STATUS.md
+- **Maturity:** Implemented
+- **Test Evidence:** cargo test --offline unit tests pass
+- **Next Milestone:** CUDA/OpenCL integration and kernel launch support
+- **CI Workflows:** ci.yml, component-ci.yml, rust-validation.yml
+- **Git State:** `main` @ 99d9356; uncommitted changes present
 
 ## 3. Rules & Guidelines
 
